@@ -59,4 +59,4 @@ The data pipeline loads raw metro data and makes it queryable in the interactive
 - When the estimated housing cost line rises above the 30% income line, it signals the home is likely financially unrealistic without extra income, roommates, or assistance—helping answer the affordability question.
 
 ## Deployment URL
-https://cfrimpong.github.io/student-reality-lab-frimpong/
+https://cofrimpong.github.io/student-reality-lab-frimpong/
