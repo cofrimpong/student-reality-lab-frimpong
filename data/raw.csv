@@ -1,0 +1,6 @@
+year,metro,median_annual_wage_usd,median_home_price_usd,mortgage_rate_pct,taxes_insurance_monthly_usd
+2022,New York-Newark-Jersey City,52000,600000,6.8,350
+2022,Philadelphia-Camden-Wilmington,48000,320000,6.8,320
+2022,Boston-Cambridge-Newton,56000,650000,6.8,360
+2022,Atlanta-Sandy Springs-Alpharetta,50000,340000,6.8,300
+2022,Columbus,OH,46000,260000,6.8,280

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Can Students Afford a Home?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <p class="eyebrow">Student Reality Lab</p>
+        <h1>Can a recent graduate afford a starter home in 2025?</h1>
+        <p class="lede">
+          A simple comparison shows how quickly housing costs outpace early-career
+          wages. The goal is not a perfect forecast, but a clear sense of scale.
+        </p>
+        <div class="project-notes">
+          <p><span>Essential question:</span> Can a student or recent graduate realistically afford to buy a home based on current wages, interest rates, and prices?</p>
+          <p><span>Claim:</span> Even with a full-time job after graduation, most students cannot afford a starter home without exceeding safe debt limits.</p>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="chart-card" aria-labelledby="chart-title">
+          <div class="chart-head">
+            <h2 id="chart-title">Monthly income vs. estimated housing cost</h2>
+            <p class="caption">
+              Sample numbers for a new graduate earning <span id="incomeCaption">$52,000</span>/year,
+              a <span id="priceCaption">$300,000</span> starter home, and
+              <span id="rateCaption">6.8%</span> APR.
+            </p>
+          </div>
+
+          <div class="chart" role="img" aria-label="Bar chart comparing monthly income to monthly housing cost in USD.">
+            <svg viewBox="0 0 640 360" class="chart-svg" aria-hidden="true">
+              <rect x="40" y="20" width="560" height="300" class="plot-bg" />
+
+              <line x1="80" y1="280" x2="560" y2="280" class="axis" />
+              <line x1="80" y1="60" x2="80" y2="280" class="axis" />
+
+              <text x="60" y="285" class="axis-label">$0</text>
+              <text x="45" y="241" class="axis-label">$1k</text>
+              <text x="45" y="197" class="axis-label">$2k</text>
+              <text x="45" y="153" class="axis-label">$3k</text>
+              <text x="45" y="109" class="axis-label">$4k</text>
+              <text x="45" y="65" class="axis-label">$5k</text>
+
+              <line id="targetLine" x1="120" y1="0" x2="520" y2="0" class="target-line" />
+              <text id="targetLabel" x="525" y="0" class="target-label">30% target</text>
+
+              <rect id="incomeBar" x="160" y="128" width="120" height="152" class="bar bar-income" />
+              <rect id="costBar" x="360" y="159" width="120" height="121" class="bar bar-cost" />
+
+              <text x="220" y="310" class="bar-label">Income</text>
+              <text x="420" y="310" class="bar-label">Housing</text>
+
+              <text id="incomeValue" x="180" y="118" class="value-label">$3,450</text>
+              <text id="costValue" x="370" y="149" class="value-label">$2,750</text>
+
+              <line id="annotationLine" x1="480" y1="159" x2="560" y2="40" class="annotation-line" />
+              <text id="annotationValue" x="570" y="35" class="annotation-text">~80% of income</text>
+              <text id="annotationTarget" x="570" y="52" class="annotation-text">(target is 30%)</text>
+            </svg>
+            <p class="chart-footnote">
+              Units: USD per month. Assumes 10% down, 30-year term, and $350/month taxes + insurance.
+            </p>
+          </div>
+        </section>
+
+        <section class="story" aria-labelledby="story-title">
+          <h3 id="story-title">What to notice</h3>
+          <p>
+            The story is less about a single number and more about proportions. Even when income rises,
+            the recommended 30% line barely moves compared with how quickly monthly mortgage costs climb
+            once rates and prices are set. Try sliding income upward: the housing bar still stays high
+            because the mortgage is anchored to the home price, not your paycheck. This creates the core
+            affordability trap for new graduates. In most cases, the housing cost takes over half of
+            monthly income before utilities, maintenance, or student loan payments enter the picture.
+            The annotation calls out that gap so the viewer sees a concrete constraint, not a vague worry.
+            The goal of this view is to make the tradeoff visible: to afford a home without breaking the
+            30% guideline, either wages must be much higher, prices must be lower, or the buyer must bring
+            far more cash up front. That is the decision space the rest of the project will explore.
+          </p>
+        </section>
+
+        <aside class="sidebar">
+          <section class="controls-card" aria-labelledby="controls-title">
+            <h3 id="controls-title">Try your numbers</h3>
+            <div class="control">
+              <label for="metroSelect">Select a metro area</label>
+              <select id="metroSelect">
+                <option value="">Loading metros...</option>
+              </select>
+            </div>
+            <div class="control">
+              <label for="incomeInput">Annual income</label>
+              <input type="range" id="incomeInput" min="28000" max="80000" step="1000" value="52000" />
+              <div class="control-output" id="incomeOutput">$52,000</div>
+            </div>
+            <div class="control">
+              <label for="priceInput">Home price</label>
+              <input type="range" id="priceInput" min="200000" max="450000" step="5000" value="300000" />
+              <div class="control-output" id="priceOutput">$300,000</div>
+            </div>
+            <div class="control">
+              <label for="rateInput">Interest rate (APR)</label>
+              <input type="range" id="rateInput" min="4" max="9" step="0.1" value="6.8" />
+              <div class="control-output" id="rateOutput">6.8%</div>
+            </div>
+            <div class="control-summary">
+              <p>Monthly income: <span id="monthlyIncomeOutput">$3,450</span></p>
+              <p>Monthly housing: <span id="monthlyHousingOutput">$2,750</span></p>
+            </div>
+          </section>
+
+          <section class="next-steps">
+            <h3>Next additions</h3>
+            <ul>
+              <li>Swap in real local wages and housing prices.</li>
+              <li>Add renter comparison and savings assumptions.</li>
+              <li>Segment by region or school.</li>
+            </ul>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
