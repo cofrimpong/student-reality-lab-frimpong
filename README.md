@@ -42,14 +42,31 @@ College students, recent graduates, and instructors evaluating real-world afford
 ## Data Pipeline & Transform (Phase 2)
 The data pipeline loads raw metro data and makes it queryable in the interactive view.
 
-**Loading:** `js/data.js` provides async functions (`loadData()`, `getMetros()`, `getDataForMetro()`) that parse the CSV and cache results.
+**Loading:** `js/data.js` provides async functions (`loadData()`, `getMetros()`, `getDataForMetro()`) that read `data/processed.json` and cache results.
 
-**Transform:** Each row is normalized to:
+**Transform:** `scripts/build-data.js` converts `data/raw.csv` into `data/processed.json` with normalized fields:
 - `year`, `metro`, `medianAnnualWage`, `medianHomePrice`, `mortgageRate`, `taxesInsuranceMonthly`
+
+**Schema/Contract:** `data/schema.json` defines the expected fields, types, and units.
 
 **Integration:** When a user selects a metro from the dropdown in the UI, the app loads that row's values and updates all sliders and the chart. Users can then override any value with manual input.
 
+**Scripts:**
+- `npm run dev` regenerates `data/processed.json`
+- `npm run build` regenerates `data/processed.json`
+
 **Future:** Once you add more metro rows to `data/raw.csv`, the dropdown will auto-populate and the chart will reflect real-world affordability across regions.
+
+## Cleaning & Transform Notes
+- Removed blank lines and trimmed whitespace from CSV rows.
+- Coerced numeric fields to numbers for consistent charting.
+- Standardized output field names to camelCase for JavaScript use.
+
+## Definitions
+- Starter home: A lower-priced entry-level home suitable for first-time buyers.
+- 30% guideline: Housing costs should be about 30% or less of gross monthly income.
+- Mortgage rate: Annual interest rate used to estimate monthly payment.
+- Taxes + insurance: Estimated monthly cost added to the mortgage payment.
 
 ## Draft Chart Screenshot
 ![Housing Affordability Chart](./assets/housing-affordability-chart.jpeg)

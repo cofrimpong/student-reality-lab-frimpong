@@ -1,0 +1,9 @@
+{
+  "name": "student-reality-lab-frimpong",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/build-data.js",
+    "build": "node scripts/build-data.js"
+  }
+}

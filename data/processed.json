@@ -1,0 +1,45 @@
+{
+  "generatedAt": "2026-02-16T09:16:19.376Z",
+  "rows": [
+    {
+      "year": 2022,
+      "metro": "New York-Newark-Jersey City",
+      "medianAnnualWage": 52000,
+      "medianHomePrice": 600000,
+      "mortgageRate": 6.8,
+      "taxesInsuranceMonthly": 350
+    },
+    {
+      "year": 2022,
+      "metro": "Philadelphia-Camden-Wilmington",
+      "medianAnnualWage": 48000,
+      "medianHomePrice": 320000,
+      "mortgageRate": 6.8,
+      "taxesInsuranceMonthly": 320
+    },
+    {
+      "year": 2022,
+      "metro": "Boston-Cambridge-Newton",
+      "medianAnnualWage": 56000,
+      "medianHomePrice": 650000,
+      "mortgageRate": 6.8,
+      "taxesInsuranceMonthly": 360
+    },
+    {
+      "year": 2022,
+      "metro": "Atlanta-Sandy Springs-Alpharetta",
+      "medianAnnualWage": 50000,
+      "medianHomePrice": 340000,
+      "mortgageRate": 6.8,
+      "taxesInsuranceMonthly": 300
+    },
+    {
+      "year": 2022,
+      "metro": "Columbus",
+      "medianAnnualWage": null,
+      "medianHomePrice": 46000,
+      "mortgageRate": 260000,
+      "taxesInsuranceMonthly": 6.8
+    }
+  ]
+}

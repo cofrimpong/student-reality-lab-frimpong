@@ -4,24 +4,11 @@ const loadData = async () => {
   if (dataCache) return dataCache;
 
   try {
-    const response = await fetch("./data/raw.csv");
-    const csv = await response.text();
-    const rows = csv.split("\n").filter((line) => line.trim());
-    const headers = rows[0].split(",").map((h) => h.trim());
+    const response = await fetch("./data/processed.json");
+    const payload = await response.json();
+    const data = Array.isArray(payload) ? payload : payload.rows;
 
-    const data = rows.slice(1).map((row) => {
-      const values = row.split(",").map((v) => v.trim());
-      return {
-        year: parseInt(values[0]),
-        metro: values[1],
-        medianAnnualWage: parseFloat(values[2]),
-        medianHomePrice: parseFloat(values[3]),
-        mortgageRate: parseFloat(values[4]),
-        taxesInsuranceMonthly: parseFloat(values[5]),
-      };
-    });
-
-    dataCache = data;
+    dataCache = data || [];
     return data;
   } catch (error) {
     console.error("Error loading data:", error);

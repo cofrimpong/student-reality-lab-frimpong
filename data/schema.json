@@ -1,0 +1,40 @@
+{
+  "fields": [
+    {
+      "name": "year",
+      "type": "number",
+      "description": "Year of observation",
+      "units": "YYYY"
+    },
+    {
+      "name": "metro",
+      "type": "string",
+      "description": "Region or metro area",
+      "units": "text"
+    },
+    {
+      "name": "medianAnnualWage",
+      "type": "number",
+      "description": "Median annual wage",
+      "units": "USD/year"
+    },
+    {
+      "name": "medianHomePrice",
+      "type": "number",
+      "description": "Median home price",
+      "units": "USD"
+    },
+    {
+      "name": "mortgageRate",
+      "type": "number",
+      "description": "Average mortgage rate",
+      "units": "percent"
+    },
+    {
+      "name": "taxesInsuranceMonthly",
+      "type": "number",
+      "description": "Estimated taxes + insurance",
+      "units": "USD/month"
+    }
+  ]
+}
