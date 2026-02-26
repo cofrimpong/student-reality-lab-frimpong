@@ -28,11 +28,14 @@ College students, recent graduates, and instructors evaluating real-world afford
 | Column | Meaning | Units |
 | --- | --- | --- |
 | year | Year of observation | YYYY |
+| region | Broad geographic segment | text |
+| school_cluster | Student-centered local cluster | text |
 | metro | Region or metro area | text |
 | median_annual_wage_usd | Median annual wage | USD/year |
 | median_home_price_usd | Median home price | USD |
 | mortgage_rate_pct | Average mortgage rate | percent |
 | taxes_insurance_monthly_usd | Estimated taxes + insurance | USD/month |
+| median_monthly_rent_usd | Estimated monthly rent | USD/month |
 
 ## Data Viability Audit
 - Missing values + weird fields: Some metros have missing wage data or are labeled inconsistently across sources.
@@ -74,6 +77,28 @@ The data pipeline loads raw metro data and makes it queryable in the interactive
 ### Chart Explanation
 - This chart compares estimated monthly housing cost to the recommended affordability limit (30% of monthly income), so it directly shows whether a student/recent graduate can afford a home at different salary levels.
 - When the estimated housing cost line rises above the 30% income line, it signals the home is likely financially unrealistic without extra income, roommates, or assistance—helping answer the affordability question.
+
+## Interaction Design (Phase 3)
+- What it is: A metro selector and three sliders (income, home price, interest rate) that update the chart and annotation in real time.
+- Why it helps: It lets viewers test how affordability changes when key assumptions change, instead of only reading a static claim.
+- How it answers the question: The interaction directly shows whether monthly housing cost stays below or exceeds the 30% guideline under different scenarios.
+
+## Phase 3 Completion Check
+- One view with clear axes, units, and labels: Completed.
+- One meaningful interaction (not just tooltip): Completed.
+- One annotation tied to data: Completed.
+- 150–250 word story text: Completed in the prototype view.
+
+## Phase 4 Start (2–4 View Narrative)
+- View 1 (Context + Evidence): Monthly income vs. housing cost with 30% target line.
+- View 2 (Segmentation): Affordability gap for the currently selected metro and school cluster.
+- View 3 (Comparison): Metro ranking by housing share of income, segmented by selected region.
+- Takeaway direction: Identify where affordability pressure is highest and what must change (income, price, or rate) to reach safer thresholds.
+
+## Added Interaction Extensions
+- Region segmentation filter: narrows metro options and ranking to selected region.
+- Buy vs rent comparison: reports monthly gap between estimated ownership cost and local median rent.
+- Savings assumption control: slider estimates years needed to save a 10% down payment at the selected savings rate.
 
 ## Deployment URL
 https://cofrimpong.github.io/student-reality-lab-frimpong/

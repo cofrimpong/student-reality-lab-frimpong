@@ -1,6 +1,12 @@
-year,metro,median_annual_wage_usd,median_home_price_usd,mortgage_rate_pct,taxes_insurance_monthly_usd
-2022,New York-Newark-Jersey City,52000,600000,6.8,350
-2022,Philadelphia-Camden-Wilmington,48000,320000,6.8,320
-2022,Boston-Cambridge-Newton,56000,650000,6.8,360
-2022,Atlanta-Sandy Springs-Alpharetta,50000,340000,6.8,300
-2022,Columbus,OH,46000,260000,6.8,280
+year,region,school_cluster,metro,median_annual_wage_usd,median_home_price_usd,mortgage_rate_pct,taxes_insurance_monthly_usd,median_monthly_rent_usd
+2024,Northeast,NJIT Area,Newark-Jersey City,61000,480000,6.7,420,2200
+2024,Northeast,Rutgers Newark,Newark Metro Core,58000,430000,6.7,390,2050
+2024,Northeast,Rutgers New Brunswick,Middlesex-Somerset,60000,450000,6.7,410,2100
+2024,Northeast,Montclair State,Essex-Passaic,57000,420000,6.7,385,1980
+2024,Northeast,Kean University,Union-Elizabeth,56000,410000,6.7,370,1950
+2024,Northeast,Seton Hall,South Orange-Maplewood,59000,460000,6.7,405,2150
+2024,Northeast,Stevens Institute,Hoboken-Weehawken,68000,720000,6.7,520,2900
+2024,Northeast,TCNJ Area,Mercer-Princeton Fringe,62000,510000,6.7,430,2350
+2024,Northeast,Rowan Area,Camden-Gloucester,54000,360000,6.7,340,1750
+2024,South,Georgia State,Atlanta,52000,360000,6.8,320,1850
+2024,Midwest,Ohio State,Columbus,50000,320000,6.6,290,1650

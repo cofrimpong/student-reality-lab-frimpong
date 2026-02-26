@@ -21,6 +21,24 @@ const getMetros = async () => {
   return [...new Set(data.map((row) => row.metro))];
 };
 
+const getRegions = async () => {
+  const data = await loadData();
+  return [...new Set(data.map((row) => row.region))];
+};
+
+const getRowsForRegion = async (region) => {
+  const data = await loadData();
+  if (!region || region === "All") {
+    return data;
+  }
+  return data.filter((row) => row.region === region);
+};
+
+const getMetrosForRegion = async (region) => {
+  const rows = await getRowsForRegion(region);
+  return [...new Set(rows.map((row) => row.metro))];
+};
+
 const getDataForMetro = async (metro) => {
   const data = await loadData();
   return data.find((row) => row.metro === metro);

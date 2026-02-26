@@ -7,6 +7,18 @@
       "units": "YYYY"
     },
     {
+      "name": "region",
+      "type": "string",
+      "description": "Broad U.S. region",
+      "units": "text"
+    },
+    {
+      "name": "schoolCluster",
+      "type": "string",
+      "description": "Nearby student population cluster",
+      "units": "text"
+    },
+    {
       "name": "metro",
       "type": "string",
       "description": "Region or metro area",
@@ -34,6 +46,12 @@
       "name": "taxesInsuranceMonthly",
       "type": "number",
       "description": "Estimated taxes + insurance",
+      "units": "USD/month"
+    },
+    {
+      "name": "medianMonthlyRent",
+      "type": "number",
+      "description": "Estimated median monthly rent",
       "units": "USD/month"
     }
   ]

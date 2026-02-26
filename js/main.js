@@ -1,16 +1,20 @@
 const state = {
-  annualIncome: 52000,
-  homePrice: 300000,
-  interestRate: 6.8,
+  annualIncome: 61000,
+  homePrice: 480000,
+  interestRate: 6.7,
+  monthlyRent: 2200,
+  savingsRate: 0.15,
+  selectedRegion: "All",
   selectedMetro: null,
+  schoolCluster: "NJIT Area",
 };
 
 const config = {
   downPaymentRate: 0.1,
   termYears: 30,
-  taxesInsuranceMonthly: 350,
+  taxesInsuranceMonthly: 420,
   targetShare: 0.3,
-  chartMaxValue: 5000,
+  chartMaxValue: 6500,
   chartTop: 60,
   chartBottom: 280,
 };
@@ -27,15 +31,23 @@ const percentFormatter = new Intl.NumberFormat("en-US", {
 });
 
 const elements = {
+  regionSelect: document.getElementById("regionSelect"),
   metroSelect: document.getElementById("metroSelect"),
   incomeInput: document.getElementById("incomeInput"),
   priceInput: document.getElementById("priceInput"),
   rateInput: document.getElementById("rateInput"),
+  savingsInput: document.getElementById("savingsInput"),
   incomeOutput: document.getElementById("incomeOutput"),
   priceOutput: document.getElementById("priceOutput"),
   rateOutput: document.getElementById("rateOutput"),
+  savingsOutput: document.getElementById("savingsOutput"),
   monthlyIncomeOutput: document.getElementById("monthlyIncomeOutput"),
   monthlyHousingOutput: document.getElementById("monthlyHousingOutput"),
+  monthlyRentOutput: document.getElementById("monthlyRentOutput"),
+  rentGapOutput: document.getElementById("rentGapOutput"),
+  downPaymentYearsOutput: document.getElementById("downPaymentYearsOutput"),
+  schoolCaption: document.getElementById("schoolCaption"),
+  rankingRegionLabel: document.getElementById("rankingRegionLabel"),
   incomeCaption: document.getElementById("incomeCaption"),
   priceCaption: document.getElementById("priceCaption"),
   rateCaption: document.getElementById("rateCaption"),
@@ -48,6 +60,10 @@ const elements = {
   annotationTarget: document.getElementById("annotationTarget"),
   targetLine: document.getElementById("targetLine"),
   targetLabel: document.getElementById("targetLabel"),
+  housingShareOutput: document.getElementById("housingShareOutput"),
+  gapOutput: document.getElementById("gapOutput"),
+  gapNote: document.getElementById("gapNote"),
+  metroRanking: document.getElementById("metroRanking"),
 };
 
 const chartHeight = config.chartBottom - config.chartTop;
@@ -66,10 +82,10 @@ const mortgagePayment = (principal, annualRate, years) => {
   return (principal * monthlyRate * factor) / (factor - 1);
 };
 
-const toMonthlyHousingCost = (homePrice, annualRate) => {
+const toMonthlyHousingCost = (homePrice, annualRate, taxesInsuranceMonthly = config.taxesInsuranceMonthly) => {
   const principal = homePrice * (1 - config.downPaymentRate);
   const mortgage = mortgagePayment(principal, annualRate, config.termYears);
-  return mortgage + config.taxesInsuranceMonthly;
+  return mortgage + taxesInsuranceMonthly;
 };
 
 const valueToY = (value) => {
@@ -77,11 +93,60 @@ const valueToY = (value) => {
   return config.chartBottom - (clamped / config.chartMaxValue) * chartHeight;
 };
 
-const updateChart = () => {
+const truncateMetroName = (name) => {
+  if (name.length <= 28) return name;
+  return `${name.slice(0, 28)}...`;
+};
+
+const updatePhase4Views = async (monthlyIncome, monthlyHousing, targetValue) => {
+  const share = monthlyHousing / monthlyIncome;
+  const gap = monthlyHousing - targetValue;
+
+  elements.housingShareOutput.textContent = percentFormatter.format(share);
+  elements.gapOutput.textContent = currencyFormatter.format(Math.round(gap));
+  elements.gapNote.textContent =
+    gap > 0
+      ? `Monthly housing cost is ${currencyFormatter.format(Math.round(gap))} above the 30% guideline in ${state.selectedMetro} (${state.schoolCluster}).`
+      : `Monthly housing cost is ${currencyFormatter.format(Math.round(Math.abs(gap)))} below the 30% guideline in ${state.selectedMetro} (${state.schoolCluster}).`;
+
+  const rows = await getRowsForRegion(state.selectedRegion);
+  const ranked = rows
+    .map((row) => {
+      const metroIncome = row.medianAnnualWageUsd / 12;
+      const metroHousing = toMonthlyHousingCost(
+        row.medianHomePriceUsd,
+        row.mortgageRatePct / 100,
+        row.taxesInsuranceMonthlyUsd
+      );
+      return {
+        metro: row.metro,
+        share: metroHousing / metroIncome,
+      };
+    })
+    .sort((a, b) => b.share - a.share)
+    .slice(0, 5);
+
+  elements.metroRanking.innerHTML = ranked
+    .map(
+      (row) =>
+        `<li><span class="metro-name">${truncateMetroName(row.metro)}</span><span class="metro-share">${percentFormatter.format(row.share)}</span></li>`
+    )
+    .join("");
+
+  elements.rankingRegionLabel.textContent =
+    state.selectedRegion === "All" ? "All regions" : `${state.selectedRegion} only`;
+};
+
+const updateChart = async () => {
   const monthlyIncome = toMonthlyIncome(state.annualIncome);
   const monthlyHousing = toMonthlyHousingCost(state.homePrice, state.interestRate / 100);
   const share = monthlyHousing / monthlyIncome;
   const targetValue = monthlyIncome * config.targetShare;
+  const monthlyGapToRent = monthlyHousing - state.monthlyRent;
+
+  const annualSavings = state.annualIncome * state.savingsRate;
+  const downPaymentTarget = state.homePrice * config.downPaymentRate;
+  const yearsToDownPayment = annualSavings > 0 ? downPaymentTarget / annualSavings : Infinity;
 
   const incomeY = valueToY(monthlyIncome);
   const incomeHeight = config.chartBottom - incomeY;
@@ -110,15 +175,30 @@ const updateChart = () => {
   elements.incomeOutput.textContent = currencyFormatter.format(state.annualIncome);
   elements.priceOutput.textContent = currencyFormatter.format(state.homePrice);
   elements.rateOutput.textContent = `${state.interestRate.toFixed(1)}%`;
+  elements.savingsOutput.textContent = percentFormatter.format(state.savingsRate);
   elements.monthlyIncomeOutput.textContent = currencyFormatter.format(Math.round(monthlyIncome));
   elements.monthlyHousingOutput.textContent = currencyFormatter.format(Math.round(monthlyHousing));
+  elements.monthlyRentOutput.textContent = currencyFormatter.format(Math.round(state.monthlyRent));
+  elements.rentGapOutput.textContent = currencyFormatter.format(Math.round(monthlyGapToRent));
+  elements.downPaymentYearsOutput.textContent = `${yearsToDownPayment.toFixed(1)} years`;
+  elements.schoolCaption.textContent = state.schoolCluster;
   elements.incomeCaption.textContent = currencyFormatter.format(state.annualIncome);
   elements.priceCaption.textContent = currencyFormatter.format(state.homePrice);
   elements.rateCaption.textContent = `${state.interestRate.toFixed(1)}%`;
+
+  await updatePhase4Views(monthlyIncome, monthlyHousing, targetValue);
 };
 
-const populateMetros = async () => {
-  const metros = await getMetros();
+const populateRegions = async () => {
+  const regions = await getRegions();
+  elements.regionSelect.innerHTML = ["All", ...regions]
+    .map((region) => `<option value="${region}">${region}</option>`)
+    .join("");
+  elements.regionSelect.value = "All";
+};
+
+const populateMetros = async (region = "All") => {
+  const metros = await getMetrosForRegion(region);
   elements.metroSelect.innerHTML = metros
     .map((metro) => `<option value="${metro}">${metro}</option>`)
     .join("");
@@ -133,20 +213,27 @@ const loadMetroData = async (metro) => {
   const metroData = await getDataForMetro(metro);
   if (metroData) {
     state.selectedMetro = metro;
-    state.annualIncome = metroData.medianAnnualWage;
-    state.homePrice = metroData.medianHomePrice;
-    state.interestRate = metroData.mortgageRate;
-    config.taxesInsuranceMonthly = metroData.taxesInsuranceMonthly;
+    state.schoolCluster = metroData.schoolCluster;
+    state.annualIncome = metroData.medianAnnualWageUsd;
+    state.homePrice = metroData.medianHomePriceUsd;
+    state.interestRate = metroData.mortgageRatePct;
+    state.monthlyRent = metroData.medianMonthlyRentUsd;
+    config.taxesInsuranceMonthly = metroData.taxesInsuranceMonthlyUsd;
 
     elements.incomeInput.value = state.annualIncome;
     elements.priceInput.value = state.homePrice;
     elements.rateInput.value = state.interestRate;
 
-    updateChart();
+    await updateChart();
   }
 };
 
 const attachHandlers = () => {
+  elements.regionSelect.addEventListener("change", async (event) => {
+    state.selectedRegion = event.target.value;
+    await populateMetros(state.selectedRegion);
+  });
+
   elements.metroSelect.addEventListener("change", (event) => {
     loadMetroData(event.target.value);
   });
@@ -165,10 +252,16 @@ const attachHandlers = () => {
     state.interestRate = Number(event.target.value);
     updateChart();
   });
+
+  elements.savingsInput.addEventListener("input", (event) => {
+    state.savingsRate = Number(event.target.value) / 100;
+    updateChart();
+  });
 };
 
 const init = async () => {
-  await populateMetros();
+  await populateRegions();
+  await populateMetros("All");
   attachHandlers();
 };
 

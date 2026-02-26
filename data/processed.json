@@ -1,45 +1,126 @@
 {
-  "generatedAt": "2026-02-16T09:16:19.376Z",
+  "generatedAt": "2026-02-26T18:33:44.289Z",
   "rows": [
     {
-      "year": 2022,
-      "metro": "New York-Newark-Jersey City",
-      "medianAnnualWage": 52000,
-      "medianHomePrice": 600000,
-      "mortgageRate": 6.8,
-      "taxesInsuranceMonthly": 350
+      "year": 2024,
+      "region": "Northeast",
+      "schoolCluster": "NJIT Area",
+      "metro": "Newark-Jersey City",
+      "medianAnnualWageUsd": 61000,
+      "medianHomePriceUsd": 480000,
+      "mortgageRatePct": 6.7,
+      "taxesInsuranceMonthlyUsd": 420,
+      "medianMonthlyRentUsd": 2200
     },
     {
-      "year": 2022,
-      "metro": "Philadelphia-Camden-Wilmington",
-      "medianAnnualWage": 48000,
-      "medianHomePrice": 320000,
-      "mortgageRate": 6.8,
-      "taxesInsuranceMonthly": 320
+      "year": 2024,
+      "region": "Northeast",
+      "schoolCluster": "Rutgers Newark",
+      "metro": "Newark Metro Core",
+      "medianAnnualWageUsd": 58000,
+      "medianHomePriceUsd": 430000,
+      "mortgageRatePct": 6.7,
+      "taxesInsuranceMonthlyUsd": 390,
+      "medianMonthlyRentUsd": 2050
     },
     {
-      "year": 2022,
-      "metro": "Boston-Cambridge-Newton",
-      "medianAnnualWage": 56000,
-      "medianHomePrice": 650000,
-      "mortgageRate": 6.8,
-      "taxesInsuranceMonthly": 360
+      "year": 2024,
+      "region": "Northeast",
+      "schoolCluster": "Rutgers New Brunswick",
+      "metro": "Middlesex-Somerset",
+      "medianAnnualWageUsd": 60000,
+      "medianHomePriceUsd": 450000,
+      "mortgageRatePct": 6.7,
+      "taxesInsuranceMonthlyUsd": 410,
+      "medianMonthlyRentUsd": 2100
     },
     {
-      "year": 2022,
-      "metro": "Atlanta-Sandy Springs-Alpharetta",
-      "medianAnnualWage": 50000,
-      "medianHomePrice": 340000,
-      "mortgageRate": 6.8,
-      "taxesInsuranceMonthly": 300
+      "year": 2024,
+      "region": "Northeast",
+      "schoolCluster": "Montclair State",
+      "metro": "Essex-Passaic",
+      "medianAnnualWageUsd": 57000,
+      "medianHomePriceUsd": 420000,
+      "mortgageRatePct": 6.7,
+      "taxesInsuranceMonthlyUsd": 385,
+      "medianMonthlyRentUsd": 1980
     },
     {
-      "year": 2022,
+      "year": 2024,
+      "region": "Northeast",
+      "schoolCluster": "Kean University",
+      "metro": "Union-Elizabeth",
+      "medianAnnualWageUsd": 56000,
+      "medianHomePriceUsd": 410000,
+      "mortgageRatePct": 6.7,
+      "taxesInsuranceMonthlyUsd": 370,
+      "medianMonthlyRentUsd": 1950
+    },
+    {
+      "year": 2024,
+      "region": "Northeast",
+      "schoolCluster": "Seton Hall",
+      "metro": "South Orange-Maplewood",
+      "medianAnnualWageUsd": 59000,
+      "medianHomePriceUsd": 460000,
+      "mortgageRatePct": 6.7,
+      "taxesInsuranceMonthlyUsd": 405,
+      "medianMonthlyRentUsd": 2150
+    },
+    {
+      "year": 2024,
+      "region": "Northeast",
+      "schoolCluster": "Stevens Institute",
+      "metro": "Hoboken-Weehawken",
+      "medianAnnualWageUsd": 68000,
+      "medianHomePriceUsd": 720000,
+      "mortgageRatePct": 6.7,
+      "taxesInsuranceMonthlyUsd": 520,
+      "medianMonthlyRentUsd": 2900
+    },
+    {
+      "year": 2024,
+      "region": "Northeast",
+      "schoolCluster": "TCNJ Area",
+      "metro": "Mercer-Princeton Fringe",
+      "medianAnnualWageUsd": 62000,
+      "medianHomePriceUsd": 510000,
+      "mortgageRatePct": 6.7,
+      "taxesInsuranceMonthlyUsd": 430,
+      "medianMonthlyRentUsd": 2350
+    },
+    {
+      "year": 2024,
+      "region": "Northeast",
+      "schoolCluster": "Rowan Area",
+      "metro": "Camden-Gloucester",
+      "medianAnnualWageUsd": 54000,
+      "medianHomePriceUsd": 360000,
+      "mortgageRatePct": 6.7,
+      "taxesInsuranceMonthlyUsd": 340,
+      "medianMonthlyRentUsd": 1750
+    },
+    {
+      "year": 2024,
+      "region": "South",
+      "schoolCluster": "Georgia State",
+      "metro": "Atlanta",
+      "medianAnnualWageUsd": 52000,
+      "medianHomePriceUsd": 360000,
+      "mortgageRatePct": 6.8,
+      "taxesInsuranceMonthlyUsd": 320,
+      "medianMonthlyRentUsd": 1850
+    },
+    {
+      "year": 2024,
+      "region": "Midwest",
+      "schoolCluster": "Ohio State",
       "metro": "Columbus",
-      "medianAnnualWage": null,
-      "medianHomePrice": 46000,
-      "mortgageRate": 260000,
-      "taxesInsuranceMonthly": 6.8
+      "medianAnnualWageUsd": 50000,
+      "medianHomePriceUsd": 320000,
+      "mortgageRatePct": 6.6,
+      "taxesInsuranceMonthlyUsd": 290,
+      "medianMonthlyRentUsd": 1650
     }
   ]
 }

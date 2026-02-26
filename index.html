@@ -32,7 +32,7 @@
           <div class="chart-head">
             <h2 id="chart-title">Monthly income vs. estimated housing cost</h2>
             <p class="caption">
-              Sample numbers for a new graduate earning <span id="incomeCaption">$52,000</span>/year,
+              Sample numbers for <span id="schoolCaption">NJIT Area</span> earning <span id="incomeCaption">$52,000</span>/year,
               a <span id="priceCaption">$300,000</span> starter home, and
               <span id="rateCaption">6.8%</span> APR.
             </p>
@@ -94,6 +94,12 @@
           <section class="controls-card" aria-labelledby="controls-title">
             <h3 id="controls-title">Try your numbers</h3>
             <div class="control">
+              <label for="regionSelect">Segment by region</label>
+              <select id="regionSelect">
+                <option value="">Loading regions...</option>
+              </select>
+            </div>
+            <div class="control">
               <label for="metroSelect">Select a metro area</label>
               <select id="metroSelect">
                 <option value="">Loading metros...</option>
@@ -114,22 +120,62 @@
               <input type="range" id="rateInput" min="4" max="9" step="0.1" value="6.8" />
               <div class="control-output" id="rateOutput">6.8%</div>
             </div>
+            <div class="control">
+              <label for="savingsInput">Savings rate (of annual income)</label>
+              <input type="range" id="savingsInput" min="5" max="35" step="1" value="15" />
+              <div class="control-output" id="savingsOutput">15%</div>
+            </div>
             <div class="control-summary">
               <p>Monthly income: <span id="monthlyIncomeOutput">$3,450</span></p>
               <p>Monthly housing: <span id="monthlyHousingOutput">$2,750</span></p>
+              <p>Monthly rent: <span id="monthlyRentOutput">$2,200</span></p>
+              <p>Buy vs. rent gap: <span id="rentGapOutput">$550</span></p>
+              <p>Years to 10% down payment: <span id="downPaymentYearsOutput">8.7 years</span></p>
             </div>
           </section>
 
           <section class="next-steps">
-            <h3>Next additions</h3>
+            <h3>Implemented additions</h3>
             <ul>
-              <li>Swap in real local wages and housing prices.</li>
-              <li>Add renter comparison and savings assumptions.</li>
-              <li>Segment by region or school.</li>
+              <li>Expanded to NJ-focused student-area wage and housing rows.</li>
+              <li>Added buy vs. rent comparison and savings-to-down-payment estimate.</li>
+              <li>Added region segmentation for metro filtering and ranking.</li>
             </ul>
           </section>
         </aside>
       </main>
+
+      <section class="view-grid" aria-label="Phase 4 starter views">
+        <article class="view-card" aria-labelledby="view2-title">
+          <p class="view-kicker">View 2 · Segmentation</p>
+          <h3 id="view2-title">Affordability gap for selected metro</h3>
+          <p class="view-copy">
+            This view isolates one metric: how far monthly housing cost sits above or below
+            the 30% affordability guideline for one student-centered cluster.
+          </p>
+          <div class="metric-row">
+            <div class="metric-box">
+              <p class="metric-label">Housing share</p>
+              <p class="metric-value" id="housingShareOutput">0%</p>
+            </div>
+            <div class="metric-box">
+              <p class="metric-label">Monthly gap to target</p>
+              <p class="metric-value" id="gapOutput">$0</p>
+            </div>
+          </div>
+          <p class="view-note" id="gapNote">Loading affordability gap...</p>
+        </article>
+
+        <article class="view-card" aria-labelledby="view3-title">
+          <p class="view-kicker">View 3 · Comparison</p>
+          <h3 id="view3-title">Metro affordability ranking (sample)</h3>
+          <p class="view-copy">
+            <span id="rankingRegionLabel">All regions</span>: this compares metros by estimated housing share of income so viewers can see where
+            affordability pressure is strongest.
+          </p>
+          <ul class="metro-list" id="metroRanking"></ul>
+        </article>
+      </section>
     </div>
 
     <script src="js/data.js"></script>
