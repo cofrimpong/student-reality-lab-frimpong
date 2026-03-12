@@ -48,6 +48,8 @@ const elements = {
   downPaymentYearsOutput: document.getElementById("downPaymentYearsOutput"),
   schoolCaption: document.getElementById("schoolCaption"),
   rankingRegionLabel: document.getElementById("rankingRegionLabel"),
+  takeawayHeadline: document.getElementById("takeawayHeadline"),
+  takeawayAction: document.getElementById("takeawayAction"),
   incomeCaption: document.getElementById("incomeCaption"),
   priceCaption: document.getElementById("priceCaption"),
   rateCaption: document.getElementById("rateCaption"),
@@ -137,6 +139,32 @@ const updatePhase4Views = async (monthlyIncome, monthlyHousing, targetValue) => 
     state.selectedRegion === "All" ? "All regions" : `${state.selectedRegion} only`;
 };
 
+const updateTakeaway = (share, yearsToDownPayment, monthlyGapToRent) => {
+  if (share > 0.5) {
+    elements.takeawayHeadline.textContent =
+      "In this scenario, buying is far above the safe threshold and likely high-risk for a new graduate.";
+  } else if (share > config.targetShare) {
+    elements.takeawayHeadline.textContent =
+      "In this scenario, buying is above the 30% guideline and may be financially tight.";
+  } else {
+    elements.takeawayHeadline.textContent =
+      "In this scenario, buying is within the 30% guideline and is comparatively more realistic.";
+  }
+
+  const rentDirection =
+    monthlyGapToRent > 0
+      ? `Buying is ${currencyFormatter.format(Math.round(monthlyGapToRent))} more per month than rent.`
+      : `Buying is ${currencyFormatter.format(Math.round(Math.abs(monthlyGapToRent)))} less per month than rent.`;
+
+  const savingsDirection =
+    yearsToDownPayment > 7
+      ? `At your current savings rate, a 10% down payment takes about ${yearsToDownPayment.toFixed(1)} years.`
+      : `At your current savings rate, a 10% down payment takes about ${yearsToDownPayment.toFixed(1)} years, which is relatively near-term.`;
+
+  elements.takeawayAction.textContent =
+    `Actionable takeaway: ${rentDirection} ${savingsDirection} Prioritize either a lower-price metro, higher income, or a higher savings rate before buying.`;
+};
+
 const updateChart = async () => {
   const monthlyIncome = toMonthlyIncome(state.annualIncome);
   const monthlyHousing = toMonthlyHousingCost(state.homePrice, state.interestRate / 100);
@@ -147,6 +175,12 @@ const updateChart = async () => {
   const annualSavings = state.annualIncome * state.savingsRate;
   const downPaymentTarget = state.homePrice * config.downPaymentRate;
   const yearsToDownPayment = annualSavings > 0 ? downPaymentTarget / annualSavings : Infinity;
+
+  // Auto-scale chart so bars always fit with headroom above the tallest bar
+  config.chartMaxValue = Math.max(
+    3500,
+    Math.ceil(Math.max(monthlyIncome, monthlyHousing) * 1.25 / 500) * 500
+  );
 
   const incomeY = valueToY(monthlyIncome);
   const incomeHeight = config.chartBottom - incomeY;
@@ -187,6 +221,7 @@ const updateChart = async () => {
   elements.rateCaption.textContent = `${state.interestRate.toFixed(1)}%`;
 
   await updatePhase4Views(monthlyIncome, monthlyHousing, targetValue);
+  updateTakeaway(share, yearsToDownPayment, monthlyGapToRent);
 };
 
 const populateRegions = async () => {
@@ -202,6 +237,22 @@ const populateMetros = async (region = "All") => {
   elements.metroSelect.innerHTML = metros
     .map((metro) => `<option value="${metro}">${metro}</option>`)
     .join("");
+
+  // Update slider ranges to reflect the price and income spread for this region
+  const rows = await getRowsForRegion(region);
+  if (rows.length > 0) {
+    const prices = rows.map((r) => r.medianHomePriceUsd);
+    const incomes = rows.map((r) => r.medianAnnualWageUsd);
+    const minPrice = Math.floor(Math.min(...prices) / 50000) * 50000;
+    const maxPrice = Math.ceil(Math.max(...prices) / 50000) * 50000;
+    const minIncome = Math.floor(Math.min(...incomes) / 5000) * 5000;
+    const maxIncome = Math.ceil(Math.max(...incomes) / 5000) * 5000;
+
+    elements.priceInput.min = minPrice;
+    elements.priceInput.max = maxPrice;
+    elements.incomeInput.min = minIncome;
+    elements.incomeInput.max = maxIncome;
+  }
 
   if (metros.length > 0) {
     elements.metroSelect.value = metros[0];

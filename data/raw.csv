@@ -8,5 +8,47 @@ year,region,school_cluster,metro,median_annual_wage_usd,median_home_price_usd,mo
 2024,Northeast,Stevens Institute,Hoboken-Weehawken,68000,720000,6.7,520,2900
 2024,Northeast,TCNJ Area,Mercer-Princeton Fringe,62000,510000,6.7,430,2350
 2024,Northeast,Rowan Area,Camden-Gloucester,54000,360000,6.7,340,1750
-2024,South,Georgia State,Atlanta,52000,360000,6.8,320,1850
-2024,Midwest,Ohio State,Columbus,50000,320000,6.6,290,1650
+2024,Northeast,CUNY-Baruch,NYC-Manhattan,75000,1100000,6.7,750,3800
+2024,Northeast,NYU Area,NYC-Downtown,78000,1200000,6.7,800,4000
+2024,Northeast,Fordham-Lincoln Ctr,NYC-Upper West Side,72000,1050000,6.7,730,3700
+2024,Northeast,LIU-Brooklyn,Brooklyn-Downtown,65000,820000,6.7,580,3200
+2024,Northeast,Hofstra Area,Nassau County-Long Island,63000,690000,6.7,530,2800
+2024,Northeast,Stony Brook Area,Suffolk County-Long Island,61000,620000,6.7,490,2650
+2024,Northeast,Westchester-Pace,Westchester County,66000,790000,6.7,570,3100
+2024,Northeast,Northeastern Area,Boston-Cambridge,70000,780000,6.7,560,3200
+2024,Northeast,BU-Boston,Boston Metro Core,68000,830000,6.7,590,3350
+2024,Northeast,URI-Kingston,Providence-Cranston,55000,440000,6.7,375,1900
+2024,Northeast,Drexel-Philly,Philadelphia Center City,57000,385000,6.7,340,1850
+2024,South,Georgia State,Atlanta Metro,52000,360000,6.8,320,1850
+2024,South,FIU Area,Miami-Dade,56000,620000,6.8,450,2600
+2024,South,Nova Southeastern,Broward-Fort Lauderdale,54000,560000,6.8,420,2400
+2024,South,UT Austin Area,Austin-Round Rock,65000,520000,6.8,420,2250
+2024,South,Georgetown-DC,DC Metro-Maryland,72000,720000,6.8,520,2950
+2024,South,GWU-Foggy Bottom,Northern Virginia,70000,680000,6.8,500,2800
+2024,South,Vanderbilt Area,Nashville Metro,58000,450000,6.8,360,1950
+2024,South,UNCC Area,Charlotte Metro,56000,390000,6.8,315,1750
+2024,South,Rice-Houston,Houston Metro,57000,380000,6.8,330,1700
+2024,South,Tulane Area,New Orleans Metro,53000,340000,6.8,300,1650
+2024,Midwest,Ohio State,Columbus Metro,50000,320000,6.6,290,1650
+2024,Midwest,DePaul-Chicago,Chicago-Loop,58000,420000,6.6,355,2050
+2024,Midwest,Northwestern-Evanston,Evanston-North Shore,68000,640000,6.6,490,2700
+2024,Midwest,U-Minn Area,Twin Cities Metro,57000,360000,6.6,300,1700
+2024,Midwest,Wayne State Area,Detroit Metro,51000,220000,6.6,235,1250
+2024,Midwest,Wash U Area,St. Louis Metro,56000,290000,6.6,255,1400
+2024,Midwest,IU Bloomington,Indianapolis Metro,54000,290000,6.6,255,1380
+2024,Midwest,Purdue-West Lafayette,Lafayette Metro,52000,250000,6.6,225,1200
+2024,Midwest,UW-Madison,Madison Metro,56000,340000,6.6,285,1620
+2024,Midwest,KU Lawrence,Kansas City Metro,53000,280000,6.6,245,1350
+2024,West,UCLA Area,Los Angeles Metro,72000,950000,7.0,640,3600
+2024,West,USC-Downtown,LA-Downtown,68000,880000,7.0,610,3400
+2024,West,Cal State LA,LA East Side,60000,720000,7.0,520,2900
+2024,West,SF State Area,San Francisco Core,82000,1200000,7.0,800,4200
+2024,West,UC Berkeley Area,East Bay-Oakland,78000,1100000,7.0,760,4000
+2024,West,San Jose State,San Jose-Silicon Valley,86000,1150000,7.0,775,4100
+2024,West,UW Seattle,Seattle Metro,76000,800000,7.0,560,3300
+2024,West,Seattle U,Bellevue-Eastside,74000,860000,7.0,600,3450
+2024,West,ASU-Tempe,Phoenix Metro,58000,440000,7.0,355,1900
+2024,West,CU Denver,Denver Metro,63000,580000,7.0,440,2300
+2024,West,Portland State,Portland Metro,60000,520000,7.0,415,2200
+2024,West,UNLV Area,Las Vegas Metro,54000,420000,7.0,340,1800
+2024,West,San Diego State,San Diego Metro,66000,820000,7.0,580,3100

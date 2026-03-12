@@ -286,6 +286,11 @@ body {
   gap: 12px;
 }
 
+.takeaway-card {
+  grid-column: 1 / -1;
+  border-left: 4px solid var(--accent);
+}
+
 .view-kicker {
   font-size: 0.78rem;
   text-transform: uppercase;

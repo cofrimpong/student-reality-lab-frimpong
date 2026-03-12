@@ -22,7 +22,13 @@ College students, recent graduates, and instructors evaluating real-world afford
 - Bureau of Labor Statistics (OEWS) wages: https://www.bls.gov/oes/
 - Zillow Home Value Index (ZHVI): https://www.zillow.com/research/data/
 - Freddie Mac PMMS mortgage rates: https://www.freddiemac.com/pmms
-- Local taxes + insurance assumption: placeholder until local sources are confirmed.
+
+| Source | Retrieval Date | License / Usage Notes |
+| --- | --- | --- |
+| BLS OEWS | 2026-03-12 | U.S. federal government data, generally public domain; cite BLS in project materials. |
+| Zillow Research (ZHVI) | 2026-03-12 | Subject to Zillow terms of use; used for educational prototype with attribution. |
+| Freddie Mac PMMS | 2026-03-12 | Publicly published survey series; used for educational analysis with source citation. |
+| Local taxes + insurance | 2026-03-12 | Currently modeled as assumptions for prototype only; replace with sourced local values in final version. |
 
 ## Data Dictionary
 | Column | Meaning | Units |
@@ -93,12 +99,24 @@ The data pipeline loads raw metro data and makes it queryable in the interactive
 - View 1 (Context + Evidence): Monthly income vs. housing cost with 30% target line.
 - View 2 (Segmentation): Affordability gap for the currently selected metro and school cluster.
 - View 3 (Comparison): Metro ranking by housing share of income, segmented by selected region.
-- Takeaway direction: Identify where affordability pressure is highest and what must change (income, price, or rate) to reach safer thresholds.
+- View 4 (Takeaway): Dynamic guidance translates the selected scenario into a practical next step for students.
 
 ## Added Interaction Extensions
 - Region segmentation filter: narrows metro options and ranking to selected region.
 - Buy vs rent comparison: reports monthly gap between estimated ownership cost and local median rent.
 - Savings assumption control: slider estimates years needed to save a 10% down payment at the selected savings rate.
+
+## Limits & What I'd Do Next
+### Limits
+- Current scenarios use simplified assumptions for taxes, insurance, and down payment structure.
+- The model does not include individual credit score, existing debt, co-borrowers, or family support.
+- Metro-level values can hide neighborhood-level variation and personal budgeting constraints.
+
+### What I'd Do Next
+- Add student loan and debt-to-income inputs to improve realism.
+- Add a rent-growth vs home-price-growth timeline view to show short- vs long-term tradeoffs.
+- Expand data coverage with retrieval dates and license notes for each source by region.
+- Add a downloadable scenario summary so students can save and compare choices.
 
 ## Deployment URL
 https://cofrimpong.github.io/student-reality-lab-frimpong/
